@@ -41,6 +41,7 @@ function render() {
     tick.textContent = item.done ? "✅" : "⬜";
 
     const icon = document.createElement("span");
+    icon.className = "icon";
     icon.textContent = iconFor(item.title);
 
     const text = document.createElement("span");
@@ -103,6 +104,7 @@ list.addEventListener("click", async (event) => {
   edit.value = text.textContent;
 
   const save = document.createElement("button");
+  save.className = "save";
   save.textContent = "💾 บันทึก";
 
   text.replaceWith(edit, save);
