@@ -1,4 +1,106 @@
+<<<<<<< HEAD
 /* CSS: หน้าตา สี ขนาด ตำแหน่ง */
 body {
   font-family: system-ui, sans-serif;
+=======
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', 'Prompt', sans-serif;
+  background: linear-gradient(135deg, #ffe3ef 0%, #f3e6ff 50%, #e0f7fa 100%);
+  color: #6b4a5f;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 20px;
+  position: relative;
+  overflow: hidden;
 }
+
+.sticker {
+  position: absolute;
+  font-size: 34px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+.s1 { top: 40px; left: 8%; transform: rotate(-15deg); }
+.s2 { top: 90px; right: 12%; font-size: 26px; }
+.s3 { bottom: 60px; left: 12%; }
+.s4 { bottom: 100px; right: 9%; transform: rotate(20deg); }
+.s5 { top: 180px; left: 18%; font-size: 44px; }
+.s6 { top: 200px; right: 20%; transform: rotate(-10deg); }
+
+.card {
+  background: #fffafc;
+  border: 3px solid #ffc9dd;
+  border-radius: 30px;
+  box-shadow: 0 12px 30px rgba(255, 160, 195, 0.35);
+  padding: 35px 40px;
+  width: 100%;
+  max-width: 520px;
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  text-align: center;
+  color: #e86a9c;
+  font-size: 28px;
+  margin: 0 0 5px;
+  text-shadow: 2px 2px 0 #ffe0ec;
+}
+
+.subtitle {
+  text-align: center;
+  color: #b38aa5;
+  margin: 0 0 25px;
+  font-size: 14px;
+>>>>>>> c9a2b4d (แก้ไข)
+}
+
+.input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+input {
+  flex: 1;
+  padding: 12px 18px;
+  border: 2px dashed #ffb6d0;
+  border-radius: 20px;
+  background: #fff5fa;
+  color: #6b4a5f;
+  outline: none;
+  font-size: 14px;
+}
+input::placeholder { color: #d3a9bf; }
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ff9ec4, #ffb3d9);
+  color: #fff;
+  font-weight: bold;
+  font-size: 14px;
+  box-shadow: 0 4px 0 #e87fa9;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  background: #fff0f6;
+  border: 2px solid #ffd6e6;
+  border-radius: 18px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+li span { margin-right: 8px; }
+.text { cursor: pointer; }
+.text:hover { color: #e86a9c; }
