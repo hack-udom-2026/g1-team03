@@ -1,9 +1,33 @@
-<<<<<<< HEAD
-// JavaScript: สิ่งที่เกิดขึ้นตอนกด
-=======
 const list = document.getElementById("homeworkList");
+const input = document.getElementById("homeworkInput");
+const addBtn = document.getElementById("addBtn");
+
+addBtn.addEventListener("click", () => {
+  const value = input.value.trim();
+  if (!value) return;
+
+  const item = document.createElement("li");
+  item.innerHTML = "<button class=\"tick\">⬜</button> <span>📝</span> <span class=\"text\"></span> <button class=\"delete\">🗑️</button>";
+  item.querySelector(".text").textContent = value;
+  list.appendChild(item);
+  input.value = "";
+});
 
 list.addEventListener("click", (event) => {
+  const tick = event.target.closest(".tick");
+  if (tick) {
+    const item = tick.closest("li");
+    const done = item.classList.toggle("done");
+    tick.textContent = done ? "✅" : "⬜";
+    return;
+  }
+
+  const del = event.target.closest(".delete");
+  if (del) {
+    del.closest("li").remove();
+    return;
+  }
+
   const text = event.target.closest(".text");
   if (!text) return;
 
@@ -25,4 +49,3 @@ list.addEventListener("click", (event) => {
     save.remove();
   });
 });
->>>>>>> c9a2b4d (แก้ไข)
