@@ -1,14 +1,292 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>การบ้านของฉัน</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <h1>การบ้านของฉัน</h1>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b211b">
+  <title>MY BETTER CITY | YALA</title>
 
-  <script src="script.js"></script>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Leaflet แผนที่จริง -->
+  <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <!-- Three.js -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">🌳</div>
+      <div>
+        <strong>MY BETTER CITY</strong>
+        <small>YALA SMART CITY</small>
+      </div>
+    </div>
+
+    <div class="profile">
+      <div class="avatar">🏙️</div>
+      <div>
+        <strong>YALA CITY</strong>
+        <small>เมืองยะลา จังหวัดยะลา</small>
+      </div>
+    </div>
+
+    <div class="nav-label">MAIN MENU</div>
+
+    <button class="nav active" data-page="dashboard">
+      <span>▦</span> ภาพรวมเมือง
+    </button>
+    <button class="nav" data-page="map">
+      <span>🗺️</span> แผนที่เมืองจริง
+    </button>
+    <button class="nav" data-page="city3d">
+      <span>🏙️</span> เมืองจำลอง 3D
+    </button>
+    <button class="nav" data-page="missions">
+      <span>🎯</span> ภารกิจเมือง
+    </button>
+    <button class="nav" data-page="reports">
+      <span>📢</span> แจ้งปัญหา
+    </button>
+
+    <div class="sidebar-bottom">
+      <div class="eco-card">
+        <span>🌱</span>
+        <strong>เมืองสีเขียว</strong>
+        <p>ทุกคนมีส่วนร่วมในการสร้างเมืองที่ดีขึ้น</p>
+      </div>
+      <small class="version">VERSION 1.0 · DEMO</small>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <div class="breadcrumb">THAILAND / YALA / <b>SMART CITY</b></div>
+        <h2 id="pageTitle">ภาพรวมเมือง</h2>
+      </div>
+      <div class="top-actions">
+        <span class="live"><i></i> DEMO MODE</span>
+        <button class="reset-btn" id="resetBtn">↻ รีเซ็ตเมือง</button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page show" id="dashboard">
+
+      <div class="welcome">
+        <div>
+          <span class="welcome-tag">WELCOME TO YOUR CITY</span>
+          <h1>ร่วมสร้างเมืองยะลา<br>ให้ดีกว่าเดิม <span>🌳</span></h1>
+          <p>เมืองที่น่าอยู่ เริ่มต้นจากการลงมือทำของทุกคน</p>
+          <button class="primary-btn" data-go="map">สำรวจเมืองของเรา →</button>
+        </div>
+        <div class="welcome-art">🏙️</div>
+        <div class="welcome-orb"></div>
+      </div>
+
+      <div class="section-title">
+        <div>
+          <h3>ภาพรวมการพัฒนาเมือง</h3>
+          <p>ข้อมูลจำลองสำหรับการทดลองใช้งาน</p>
+        </div>
+        <span class="date-label">📍 MUEANG YALA</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-top"><span>🌳</span><small>ENVIRONMENT</small></div>
+          <h2 id="greenScore">60%</h2>
+          <p>คะแนนสิ่งแวดล้อม</p>
+          <div class="mini-progress"><i id="greenBar" style="width:60%"></i></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top"><span>😊</span><small>HAPPINESS</small></div>
+          <h2 id="happyScore">75%</h2>
+          <p>คะแนนความสุข</p>
+          <div class="mini-progress"><i id="happyBar" style="width:75%"></i></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top"><span>🧹</span><small>CLEAN CITY</small></div>
+          <h2 id="cleanScore">55%</h2>
+          <p>คะแนนความสะอาด</p>
+          <div class="mini-progress"><i id="cleanBar" style="width:55%"></i></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top"><span>🪙</span><small>CITY BUDGET</small></div>
+          <h2 id="budgetScore">1,000</h2>
+          <p>เหรียญพัฒนาเมือง</p>
+          <div class="mini-progress"><i id="budgetBar" style="width:50%"></i></div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="panel map-panel">
+          <div class="panel-head">
+            <div>
+              <h3>📍 แผนที่เมืองยะลา</h3>
+              <p>สถานที่สำคัญในพื้นที่จริง</p>
+            </div>
+            <button class="text-btn" data-go="map">ดูแผนที่เต็ม →</button>
+          </div>
+          <div id="miniMap"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>🏆 ความก้าวหน้า</h3>
+              <p>การพัฒนาเมืองของคุณ</p>
+            </div>
+          </div>
+          <div class="level-circle">
+            <div>
+              <strong id="level">01</strong>
+              <small>CITY LEVEL</small>
+            </div>
+          </div>
+          <h3 class="center">นักพัฒนาเมืองมือใหม่</h3>
+          <p class="center muted" id="xpText">0 / 500 คะแนน</p>
+          <div class="mini-progress level-progress"><i id="xpBar" style="width:0%"></i></div>
+          <div class="coin-box">🪙 เหรียญสะสม <b id="coinText">1,000</b></div>
+        </div>
+      </div>
+
+      <div class="panel activity-panel">
+        <div class="panel-head">
+          <div>
+            <h3>📋 กิจกรรมล่าสุด</h3>
+            <p>รายการการพัฒนาเมือง</p>
+          </div>
+        </div>
+        <div id="activityList" class="activity-list">
+          <p class="empty">ยังไม่มีกิจกรรม เริ่มพัฒนาเมืองของคุณได้เลย!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL MAP -->
+    <section class="page" id="map">
+      <div class="section-title">
+        <div>
+          <h3>🗺️ แผนที่เมืองยะลาจริง</h3>
+          <p>กดหมุดเพื่อดูข้อมูลสถานที่สำคัญ</p>
+        </div>
+        <span class="date-label">OPENSTREETMAP</span>
+      </div>
+
+      <div class="panel">
+        <div class="map-legend">
+          <span>🕌 ศาสนสถาน</span>
+          <span>🌳 สวนสาธารณะ</span>
+          <span>🏛️ สถานที่สำคัญ</span>
+          <span>🚉 การเดินทาง</span>
+        </div>
+        <div id="realMap"></div>
+      </div>
+
+      <div class="panel place-info" id="mapInfo">
+        <h3>📍 เลือกสถานที่บนแผนที่</h3>
+        <p>ข้อมูลสถานที่และการพัฒนาจะแสดงตรงนี้</p>
+      </div>
+    </section>
+
+    <!-- 3D CITY -->
+    <section class="page" id="city3d">
+      <div class="section-title">
+        <div>
+          <h3>🏙️ YALA 3D CITY</h3>
+          <p>เมืองจำลองสามมิติ ทดลองเลือกอาคารและพัฒนาเมือง</p>
+        </div>
+        <span class="date-label">INTERACTIVE 3D</span>
+      </div>
+
+      <div class="panel three-panel">
+        <div class="three-toolbar">
+          <span>🌳 MY CITY BUILDER</span>
+          <span>ลากเมาส์เพื่อหมุน · เลื่อนเพื่อซูม</span>
+        </div>
+        <div id="threeScene"></div>
+        <div class="three-footer">
+          <span id="selectedBuilding">เลือกอาคารในเมือง</span>
+          <button class="primary-btn" id="buildBtn">+ พัฒนาพื้นที่ 150 เหรียญ</button>
+        </div>
+      </div>
+      <p class="hint">* ฉาก 3D เป็นเมืองจำลองที่ออกแบบจากแนวคิดเมืองยะลา ไม่ใช่แบบจำลองอาคารจริงตามมาตราส่วน</p>
+    </section>
+
+    <!-- MISSIONS -->
+    <section class="page" id="missions">
+      <div class="section-title">
+        <div>
+          <h3>🎯 ภารกิจพัฒนาเมือง</h3>
+          <p>ทำภารกิจเพื่อรับเหรียญและเพิ่มคะแนนเมือง</p>
+        </div>
+      </div>
+      <div id="missionGrid" class="mission-grid"></div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="page" id="reports">
+      <div class="section-title">
+        <div>
+          <h3>📢 เสียงจากประชาชน</h3>
+          <p>แจ้งปัญหาเพื่อเสนอแนวทางพัฒนาเมือง</p>
+        </div>
+      </div>
+
+      <div class="panel report-form">
+        <h3>📝 แจ้งปัญหาในชุมชน</h3>
+        <label>ประเภทปัญหา</label>
+        <select id="reportType">
+          <option>ขยะและความสะอาด</option>
+          <option>ถนนชำรุด</option>
+          <option>ไฟส่องสว่าง</option>
+          <option>น้ำท่วมและระบายน้ำ</option>
+          <option>พื้นที่สีเขียว</option>
+          <option>ปัญหาอื่น ๆ</option>
+        </select>
+        <label>สถานที่</label>
+        <input id="reportLocation" placeholder="ระบุบริเวณที่พบปัญหา">
+        <label>รายละเอียด</label>
+        <textarea id="reportDescription" placeholder="อธิบายปัญหาที่พบ"></textarea>
+        <button class="primary-btn" id="sendReport">ส่งรายงาน →</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>📋 รายการแจ้งปัญหา</h3>
+        </div>
+        <div id="reportList"></div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>🌳 MY BETTER CITY YALA</strong>
+      <p>โครงการต้นแบบเมืองน่าอยู่ โดยการมีส่วนร่วมของประชาชน</p>
+      <small>DEMO PROJECT · 2026</small>
+    </footer>
+
+  </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="script.js"></script>
 </body>
 </html>
