@@ -4,6 +4,25 @@ const addBtn = document.getElementById("addBtn");
 
 let items = [];
 
+const icons = {
+  คณิต: "📐",
+  ภาษาไทย: "📖",
+  วิทย: "🔬",
+  ประวัติ: "📜",
+  อังกฤษ: "🔤",
+  สังคม: "🌏",
+  พลศึกษา: "🏃",
+  ศิลปะ: "🎨",
+  ดนตรี: "🎵",
+};
+
+function iconFor(title) {
+  for (const [name, icon] of Object.entries(icons)) {
+    if (title.includes(name)) return icon;
+  }
+  return "📝";
+}
+
 async function load() {
   const res = await fetch("/api/items");
   items = await res.json();
@@ -22,7 +41,7 @@ function render() {
     tick.textContent = item.done ? "✅" : "⬜";
 
     const icon = document.createElement("span");
-    icon.textContent = item.icon || "📝";
+    icon.textContent = iconFor(item.title);
 
     const text = document.createElement("span");
     text.className = "text";
